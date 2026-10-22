@@ -185,6 +185,27 @@ class Report extends AbstractEntity
     private $issue_status;
 
     /**
+     * @var \Customize\Entity\InvoiceIssued
+     *
+     * @ORM\ManyToOne(targetEntity="Customize\Entity\InvoiceIssued")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="invoice_issued_id", referencedColumnName="id")
+     * })
+     */
+    private $InvoiceIssued;
+
+    /**
+     * @var \Customize\Entity\PayslipIssued
+     *
+     * @ORM\ManyToOne(targetEntity="Customize\Entity\PayslipIssued")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="payslip_issued_id", referencedColumnName="id")
+     * })
+     */
+    private $PayslipIssued;
+
+
+    /**
      * @var boolean
      *
      * @ORM\Column(name="visible", type="boolean", options={"default":true})
@@ -367,6 +388,47 @@ class Report extends AbstractEntity
 
         return $this;
     }
+
+    /**
+     * @return InvoiceIssued|null
+     */
+    public function getInvoiceIssued(): ?InvoiceIssued
+    {
+        return $this->InvoiceIssued;
+    }
+
+    /**
+     * @param InvoiceIssued $CancelKind
+     *
+     * @return Report
+     */
+    public function setInvoiceIssued(InvoiceIssued $InvoiceIssued = null)
+    {
+        $this->InvoiceIssued = $InvoiceIssued;
+
+        return $this;
+    }
+
+    /**
+     * @return PayslipIssued|null
+     */
+    public function getPayslipIssued(): ?PayslipIssued
+    {
+        return $this->PayslipIssued;
+    }
+
+    /**
+     * @param PayslipIssued $CancelKind
+     *
+     * @return Report
+     */
+    public function setPayslipIssued(PayslipIssued $PayslipIssued = null)
+    {
+        $this->PayslipIssued = $PayslipIssued;
+
+        return $this;
+    }
+
 
     /**
      * Set working_day.
