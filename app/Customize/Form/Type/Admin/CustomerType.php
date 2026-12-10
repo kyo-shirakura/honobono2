@@ -192,6 +192,28 @@ class CustomerType extends AbstractType
                     ]),
                 ],
             ])
+            ->add('invoice_sender_type', ChoiceType::class, [
+                'label' => 'admin.business.invoice.sender.type',
+                'required' => true,
+                'expanded' => true,
+                'multiple' => false,
+                'choices' => array_flip(BusinessConfig::INVOICE_SENDER_TYPE),
+            ])
+            ->add('sender_name', TextType::class, [
+                'required' => false,
+            ])
+            ->add('sender_postal_code', PostalType::class, [
+                'required' => false,
+            ])
+            ->add('sender_addr01', TextType::class, [
+                'required' => false,
+            ])
+            ->add('sender_addr02', TextType::class, [
+                'required' => false,
+            ])
+            ->add('sender_phone_number', PhoneNumberType::class, [
+                'required' => false,
+            ])
             ;
 
         $builder->addEventListener(FormEvents::POST_SUBMIT, function (FormEvent $event) {
