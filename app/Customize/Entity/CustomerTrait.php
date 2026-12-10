@@ -91,6 +91,55 @@ trait CustomerTrait
     private $support_ticket_user;
 
     /**
+     * @var integer
+     *
+     * @ORM\Column(name="invoice_sender_type", type="integer", nullable=true)
+     */
+    private $invoice_sender_type;
+
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="sender_name", type="string", length=255, nullable=true)
+     */
+    private $sender_name;
+
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="company_name", type="string", length=255, nullable=true)
+     */
+    private $company_name;
+
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="sender_postal_code", type="string", length=8, nullable=true)
+     */
+    private $sender_postal_code;
+
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="sender_addr01", type="string", length=255, nullable=true)
+     */
+    private $sender_addr01;
+
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="sender_addr02", type="string", length=255, nullable=true)
+     */
+    private $sender_addr02;
+
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="sender_phone_number", type="string", length=14, nullable=true)
+     */
+    private $sender_phone_number;
+
+    /**
      * Set payment_type.
      *
      * @param integer|null $purchasePrice
@@ -354,5 +403,148 @@ trait CustomerTrait
         return $this->support_ticket_user;
     }
 
+    /**
+     * Set invoice_sender_type.
+     *
+     * @param integer|null $purchasePrice
+     *
+     * @return integer
+     */
+    public function setInvoiceSenderType($invoice_sender_type = null)
+    {
+        $this->invoice_sender_type = $invoice_sender_type;
+
+        return $this;
+    }
+
+    /**
+     * Get invoice_sender_type.
+     *
+     * @return integer|null
+     */
+    public function getInvoiceSenderType()
+    {
+        return $this->invoice_sender_type;
+    }
+
+    /**
+     * Set sender_name.
+     *
+     * @param string|null $sender_name
+     *
+     * @return Business
+     */
+    public function setSenderName($sender_name = null)
+    {
+        $this->sender_name = $sender_name;
+
+        return $this;
+    }
+
+    /**
+     * Get sender_name.
+     *
+     * @return string|null
+     */
+    public function getSenderName()
+    {
+        return $this->sender_name;
+    }
+
+    /**
+     * Set sender_postal_code.
+     *
+     * @param string|null $sender_postal_code
+     *
+     * @return Business
+     */
+    public function setSenderPostalCode($sender_postal_code = null)
+    {
+        $this->sender_postal_code = $sender_postal_code;
+
+        return $this;
+    }
+
+    /**
+     * Get sender_postal_code.
+     *
+     * @return string|null
+     */
+    public function getSenderPostalCode()
+    {
+        return $this->sender_postal_code;
+    }
+
+    /**
+     * Set sender_addr01.
+     *
+     * @param string|null $sender_addr01
+     *
+     * @return Business
+     */
+    public function setSenderAddr01($sender_addr01 = null)
+    {
+        $this->sender_addr01 = $sender_addr01;
+
+        return $this;
+    }
+
+    /**
+     * Get sender_addr01.
+     *
+     * @return string|null
+     */
+    public function getSenderAddr01()
+    {
+        return $this->sender_addr01;
+    }
+
+    /**
+     * Set sender_addr02.
+     *
+     * @param string|null $sender_addr02
+     *
+     * @return Business
+     */
+    public function setSenderAddr02($sender_addr02 = null)
+    {
+        $this->sender_addr02 = $sender_addr02;
+
+        return $this;
+    }
+
+    /**
+     * Get sender_addr02.
+     *
+     * @return string|null
+     */
+    public function getSenderAddr02()
+    {
+        return $this->sender_addr02;
+    }
+
+    /**
+     * Set sender_phone_number.
+     *
+     * @param string|null $sender_phone_number
+     *
+     * @return Business
+     */
+    public function setSenderPhoneNumber($sender_phone_number = null)
+    {
+        $this->sender_phone_number = $sender_phone_number;
+
+        return $this;
+    }
+
+    /**
+     * Get sender_phone_number.
+     *
+     * @return string|null
+     */
+    public function getSenderPhoneNumber()
+    {
+        return $this->sender_phone_number;
+    }
 
 }

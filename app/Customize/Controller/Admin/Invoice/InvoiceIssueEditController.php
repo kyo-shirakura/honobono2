@@ -174,13 +174,12 @@ class InvoiceIssueEditController extends AbstractController
                ,'kind_id' => $InvoiceIssud->getBusiness()->getKindId() // 契約種類(定期/単発)
            ]);
 */
-$BusinessPlan = $this->businessPlanRepository->find(5);
 
+            $BusinessPlan = $this->businessPlanRepository->find(5);
 
-
-           $working_ym = date('Y-m', strtotime('-1 month'));
-           $issue_ym = date('Y-m', strtotime('+1 month'));
-           $issue_ymd = $issue_ym. '-'. $BusinessPlan->getTransferDate();
+            $working_ym = date('Y-m', strtotime('-1 month'));
+            $issue_ym = date('Y-m', strtotime('+1 month'));
+            $issue_ymd = $issue_ym. '-'. $BusinessPlan->getTransferDate();
          }
 
          $BusinessStaff = $this->businessStaffRepository->getBusinessStaffByThisMonth([
@@ -193,7 +192,7 @@ $BusinessPlan = $this->businessPlanRepository->find(5);
          ]);
   //echo '<br>working_ym is '. $working_ym;
   //echo '<br>ReportList is '. count($Report);
-         //
+
          $builder = $this->formFactory
              ->createBuilder(InvoiceIssueType::class, $Invoice);
          $form = $builder->getForm();
@@ -293,6 +292,7 @@ $BusinessPlan = $this->businessPlanRepository->find(5);
               $Report = $this->reportRepository->setIssueMonthlyReportByCustomer([
                       'Customer' => $Customer,
                       'working_ym' => $issue_ym,
+                      'InvoiceIssued' => $InvoiceIssued,
               ]);
           }
 

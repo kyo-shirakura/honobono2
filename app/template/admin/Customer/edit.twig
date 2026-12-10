@@ -276,44 +276,6 @@ file that was distributed with this source code.
                                         {{ form_errors(form.plain_password.second) }}
                                     </div>
                                 </div>
-{#
-                                <div class="row mb-2">
-                                    <div class="col-3">
-                                        <span>{{ 'admin.common.gender'|trans }}</span>
-                                    </div>
-                                    <div class="col">
-                                        {{ form_widget(form.sex,  {'label_attr': {'class': 'radio-inline'}}) }}
-                                        {{ form_errors(form.sex) }}
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class="col-3">
-                                        <span>{{ 'admin.common.job'|trans }}</span>
-                                    </div>
-                                    <div class="col">
-                                        {{ form_widget(form.job) }}
-                                        {{ form_errors(form.job) }}
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class="col-3">
-                                        <span>{{ 'admin.common.birth_day'|trans }}</span>
-                                    </div>
-                                    <div class="col">
-                                        {{ form_widget(form.birth) }}
-                                        {{ form_errors(form.birth) }}
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class="col-3">
-                                        <span>{{ 'admin.common.point'|trans }}</span>
-                                    </div>
-                                    <div class="col">
-                                        {{ form_widget(form.point) }}
-                                        {{ form_errors(form.point) }}
-                                    </div>
-                                </div>
-#}
                                 {# エンティティ拡張の自動出力 #}
                                 {% for f in form|filter(f => f.vars.eccube_form_options.auto_render) %}
                                     {% if f.vars.eccube_form_options.form_theme %}
@@ -336,6 +298,71 @@ file that was distributed with this source code.
                         </div>
                     </div>
 
+                    <!-- 請求書送付先 -->
+                    <div class="card rounded border-0 mb-4">
+                        <div class="card-header">
+                            <div class="row">
+                                <div class="col-8"><span class="card-title">{{ 'admin.business.invoice.sender.type'|trans }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="collapse show ec-cardCollapse" id="ordererInfo">
+                            <div class="card-body">
+                                <div class="row mb-2">
+                                    <div class="col-3">
+                                        <span>{{ 'admin.business.invoice.sender.type'|trans }}</span>
+                                    </div>
+                                    <div class="col-5">
+                                        {{ form_widget(form.invoice_sender_type, {'attr': {'class': 'form-multi'}}) }}
+                                    </div>
+                                </div>
+                                <div class="sender_address">
+                                    <div class="row mb-2">
+                                        <div class="col-3">
+                                            <span>{{ 'admin.business.invoice.sender.name'|trans }}</span>
+                                        </div>
+                                        <div class="col-5">
+                                            {{ form_widget(form.sender_name) }}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-3">
+                                            <span>{{ 'admin.business.invoice.sender.postal_code'|trans }}</span>
+                                        </div>
+                                        <div class="col-5">
+                                            {{ form_widget(form.sender_postal_code) }}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-3">
+                                            <span>{{ 'admin.business.invoice.sender.addr01'|trans }}</span>
+                                        </div>
+                                        <div class="col-5">
+                                            {{ form_widget(form.sender_addr01) }}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-3">
+                                            <span>{{ 'admin.business.invoice.sender.addr02'|trans }}</span>
+                                        </div>
+                                        <div class="col-5">
+                                            {{ form_widget(form.sender_addr02) }}
+                                        </div>
+                                    </div>
+                                    <div class="row mb-2">
+                                        <div class="col-3">
+                                            <span>{{ 'admin.business.invoice.sender.phone_number'|trans }}</span>
+                                        </div>
+                                        <div class="col-5">
+                                            {{ form_widget(form.sender_phone_number) }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 請求書履歴 -->
                     {% if Customer.id %}
 <!--
                         <div>
@@ -361,6 +388,7 @@ file that was distributed with this source code.
                                     </div>
                                 </div>
                             </div>
+
                             <div class="collapse show ec-cardCollapse" id="invoiceHistory">
                                 {% if Customer.Orders|length >= 0 %}
                                     <div class="card-body">
@@ -394,44 +422,43 @@ file that was distributed with this source code.
                                             </thead>
                                             <tbody>
 
-                                            <tr>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        2026年09月
-                                                                                    </td>
-                                                                                    <td class="align-middle text-left">
-                                                                                        <a class="action-edit" href="http://localhost:8022/admin/customer/1/edit">顧客テスト 管理者</a>
-                                                                                    </td>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        定期
-                                                                                    </td>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        クレカ
-                                                                                    </td>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        11000
-                                                                                    </td>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        10000
-                                                                                    </td>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        0
-                                                                                    </td>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        0
-                                                                                    </td>
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        1000
-                                                                                    </td>
-                                            <!--
-                                                                                    <td class="align-middle text-center" style="white-space:nowrap">
-                                                                                        <a class="action-edit" href="http://localhost:8022/admin/invoice/1/edit">確認する</a>
-                                                                                    </td>
-                                            -->
-                                                                                    <td class="align-middle text-center">
-                                                                                        <button class="action-edit issue_view" data-id="1"><i class="far fa-file-alt"></i></button>
-                                                                                    </td>
-                                                                                </tr>
-
+                                              <tr>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      2026年09月
+                                                  </td>
+                                                  <td class="align-middle text-left">
+                                                      <a class="action-edit" href="http://localhost:8022/admin/customer/1/edit">顧客テスト 管理者</a>
+                                                  </td>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      定期
+                                                  </td>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      クレカ
+                                                  </td>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      11000
+                                                  </td>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      10000
+                                                  </td>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      0
+                                                  </td>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      0
+                                                  </td>
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      1000
+                                                  </td>
+          <!--
+                                                  <td class="align-middle text-center" style="white-space:nowrap">
+                                                      <a class="action-edit" href="http://localhost:8022/admin/invoice/1/edit">確認する</a>
+                                                  </td>
+          -->
+                                                  <td class="align-middle text-center">
+                                                      <button class="action-edit issue_view" data-id="1"><i class="far fa-file-alt"></i></button>
+                                                  </td>
+                                              </tr>
                                             </tbody>
                                         </table>
                                         {% if pagination.totalItemCount > 0 %}

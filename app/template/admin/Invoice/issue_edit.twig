@@ -129,27 +129,46 @@ file that was distributed with this source code.
                                     {% set total = 0 %}
                                     {% for row in Report %}
                                         {% set result = get_report_breakdown( row ) %}
-                                        {% set total = total + result.amout.total %}
-                                        <tr>
+                                        {% if row.CancelKind is not null %}
                                             <td><a target=_blank href="{{ url('admin_report_edit', { id : row.id }) }}">{{ row.id }}</a></td>
-                                            <td>{{ BusinessKinds[ result.plan.kind ] }}
-                                            </td>
+                                            <td>キャンセル</td>
                                             <td>{{ row.working_day }}</td>
-                                            <td class='align-center'>{{ row.working_time_start }}</td> <td class='align-center'>-</td> <td class='align-center'>{{ row.working_time_end }}</td>
-                                            <td class='align-center'>{{ row.working_time_break }}</td>
-                                            <td class='align-right'>
-                                                {{ result.working.total }}
-                                            </td>
-                                            <td class='align-center'>
-                                                （{{ result.working.basic }}｜{{ result.working.overtime }}）
-                                            </td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
                                             <td>{{ row.Staff.name01 }}</td>
-                                            <td class='align-right'>{{ result.amout.basic is empty ? '-' : result.amout.basic ~ '円' }}</td>
-                                            <td class='align-right'>{{ result.amout.overtime is empty ? '-' : result.amout.overtime ~ '円' }}</td>
-                                            <td class='align-right'>{{ row.payment_advance is empty ? '-' : row.payment_advance ~ '円' }}</td>
-                                            <td class='align-right'>{{ row.fare is empty ? '-' : row.fare ~ '円' }}</td>
-                                            <td class='align-right'>{{ result.amout.total is empty ? '-' : result.amout.total ~ '円' }}</td>
-                                        </tr>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                            <td>&nbsp;</td>
+                                        {% else %}
+                                            {% set total = total + result.amout.total %}
+                                            <tr>
+                                                <td><a target=_blank href="{{ url('admin_report_edit', { id : row.id }) }}">{{ row.id }}</a></td>
+                                                <td>
+                                                  {{ BusinessKinds[ result.plan.kind ] }}
+                                                </td>
+                                                <td>{{ row.working_day }}</td>
+                                                <td class='align-center'>{{ row.working_time_start }}</td> <td class='align-center'>-</td> <td class='align-center'>{{ row.working_time_end }}</td>
+                                                <td class='align-center'>{{ row.working_time_break }}</td>
+                                                <td class='align-right'>
+                                                    {{ result.working.total }}
+                                                </td>
+                                                <td class='align-center'>
+                                                    （{{ result.working.basic }}｜{{ result.working.overtime }}）
+                                                </td>
+                                                <td>{{ row.Staff.name01 }}</td>
+                                                <td class='align-right'>{{ result.amout.basic is empty ? '-' : result.amout.basic ~ '円' }}</td>
+                                                <td class='align-right'>{{ result.amout.overtime is empty ? '-' : result.amout.overtime ~ '円' }}</td>
+                                                <td class='align-right'>{{ row.payment_advance is empty ? '-' : row.payment_advance ~ '円' }}</td>
+                                                <td class='align-right'>{{ row.fare is empty ? '-' : row.fare ~ '円' }}</td>
+                                                <td class='align-right'>{{ result.amout.total is empty ? '-' : result.amout.total ~ '円' }}</td>
+                                            </tr>
+                                        {% endif %}
                                     {% endfor %}
                                     </tbody>
                                 </table>
